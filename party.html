@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Party — RentEase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .cat-hero {
+      min-height: 38vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 4rem 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .cat-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=1600&q=80');
+      background-size: cover;
+      background-position: center 30%;
+      filter: brightness(0.3);
+    }
+    .cat-hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,10,10,1) 0%, transparent 70%);
+    }
+    .cat-hero-content { position: relative; z-index: 1; }
+    .breadcrumb {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--grey-mid);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .breadcrumb a { color: var(--grey-mid); text-decoration: none; transition: color 0.2s; }
+    .breadcrumb a:hover { color: var(--gold); }
+    .breadcrumb span { color: var(--gold-dim); }
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    @media (max-width: 900px) {
+      .cat-hero { padding: 0 1.5rem 3rem; }
+      .items-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .items-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-logo">RentEase</a>
+    <ul class="nav-links">
+      <li><a href="party.html" class="active">Party</a></li>
+      <li><a href="photography.html">Photography</a></li>
+      <li><a href="party.html" class="active">Party</a></li>
+      <li><a href="index.html#contact">Enquire</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="basket.html" class="nav-basket">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        Basket <span class="basket-count">0</span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="page-body">
+    <div class="cat-hero">
+      <div class="cat-hero-bg"></div>
+      <div class="cat-hero-content">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a>
+          <span>›</span>
+          Party
+        </div>
+        <p class="section-label">Collection 03</p>
+        <h1 class="section-heading">Party <em>Equipment</em></h1>
+      </div>
+    </div>
+
+    <div class="gold-rule"></div>
+
+    <section>
+      <p style="font-size:0.875rem;font-weight:300;color:var(--grey-mid);margin-bottom:3rem;max-width:560px;line-height:1.7;">Everything you need for a little one, without the long-term commitment. All items are cleaned and safety-checked before every rental. Prices shown per day.</p>
+      <div class="items-grid" id="itemsGrid"></div>
+    </section>
+
+    <div class="gold-rule"></div>
+
+    <section style="text-align:center;padding:3.5rem 4rem;">
+      <p class="section-label">Need something else?</p>
+      <h2 class="section-heading" style="margin-bottom:1rem;">Can't find what you're looking for?</h2>
+      <p style="font-size:0.875rem;color:var(--grey-mid);font-weight:300;margin-bottom:2rem;">Get in touch — we may be able to source it for you.</p>
+      <a href="index.html#contact" class="btn-primary">Send an enquiry</a>
+    </section>
+
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">RentEase</a>
+          <p>Premium rentals for babies, photography, and parties. Quality items, zero commitment.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Collections</h4>
+          <ul>
+            <li><a href="party.html" class="active">Party</a></li>
+            <li><a href="photography.html">Photography</a></li>
+            <li><a href="party.html" class="active">Party</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="index.html#about">About us</a></li>
+            <li><a href="index.html#how">How it works</a></li>
+            <li><a href="index.html#contact">Enquire</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Rental terms</a></li>
+            <li><a href="#">Privacy policy</a></li>
+            <li><a href="#">Returns policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 RentEase. All rights reserved.</p>
+        <p>Made with <span>♥</span> in the UK</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="shared.js"></script>
+  <script>
+    const grid = document.getElementById('itemsGrid');
+    ITEMS.party.forEach(item => {
+      grid.innerHTML += `
+        <div class="item-card">
+          <img class="item-card-img" src="${item.image}" alt="${item.name}" loading="lazy" />
+          <div class="item-card-body">
+            <h3 class="item-card-name">${item.name}</h3>
+            <p class="item-card-desc">${item.desc}</p>
+            <div class="item-card-footer">
+              <p class="item-card-price">£${item.price} <span>/ ${item.per}</span></p>
+              <button class="add-btn" data-item-id="${item.id}" onclick="toggleItem('${item.id}')">Add to basket</button>
+            </div>
+          </div>
+        </div>`;
+    });
+
+    function toggleItem(id) {
+      if (isInBasket(id)) removeFromBasket(id);
+      else addToBasket(id);
+    }
+  </script>
+</body>
+</html>

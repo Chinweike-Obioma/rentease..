@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basket — RentEase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .basket-page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 5rem 2rem 4rem;
+    }
+
+    .basket-page-header {
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .basket-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 3rem;
+      align-items: flex-start;
+    }
+
+    /* ─── ITEM ROWS ─── */
+    .basket-items { display: flex; flex-direction: column; gap: 0; }
+
+    .basket-row {
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      gap: 1.25rem;
+      align-items: center;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+    }
+
+    .basket-row-img {
+      width: 80px;
+      height: 60px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .basket-row-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--offwhite);
+      margin-bottom: 0.2rem;
+    }
+
+    .basket-row-per {
+      font-size: 0.75rem;
+      color: var(--grey-mid);
+      font-weight: 300;
+    }
+
+    .basket-row-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--gold);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .basket-row-remove {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey-mid);
+      background: none;
+      border: none;
+      cursor: pointer;
+      margin-top: 0.4rem;
+      padding: 0;
+      transition: color 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .basket-row-remove:hover { color: #c0392b; }
+
+    /* ─── DATES SECTION ─── */
+    .basket-dates {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: #111;
+      border: 1px solid rgba(201,168,76,0.1);
+    }
+
+    .basket-dates h3 {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+
+    .date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .date-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+    .date-group label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey-mid);
+    }
+
+    .date-group input {
+      background: #1a1a1a;
+      border: 1px solid rgba(201,168,76,0.15);
+      color: var(--offwhite);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      padding: 0.7rem 0.875rem;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+
+    .date-group input:focus { border-color: rgba(201,168,76,0.5); }
+
+    .rental-note {
+      margin-top: 1rem;
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: var(--grey-mid);
+      line-height: 1.6;
+    }
+
+    /* ─── SUMMARY PANEL ─── */
+    .basket-summary {
+      background: #111;
+      border: 1px solid rgba(201,168,76,0.15);
+      padding: 2rem;
+      position: sticky;
+      top: 100px;
+    }
+
+    .basket-summary h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--offwhite);
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 300;
+    }
+
+    .summary-line .label { color: var(--grey-mid); }
+    .summary-line .value { color: var(--offwhite); }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .summary-total .label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey-mid);
+    }
+
+    .summary-total .value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      color: var(--gold);
+    }
+
+    .summary-note {
+      font-size: 0.7rem;
+      color: var(--grey-mid);
+      font-weight: 300;
+      line-height: 1.6;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .stripe-btn {
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--black);
+      background: var(--gold);
+      border: none;
+      padding: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .stripe-btn:hover { background: var(--gold-light); }
+    .stripe-btn:disabled { background: #333; color: #666; cursor: not-allowed; }
+
+    .stripe-btn svg { width: 16px; height: 16px; }
+
+    .secure-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-top: 0.75rem;
+      font-size: 0.65rem;
+      color: var(--grey-mid);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* ─── EMPTY STATE ─── */
+    .basket-empty-state {
+      text-align: center;
+      padding: 5rem 2rem;
+    }
+
+    .basket-empty-state h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--offwhite);
+      margin-bottom: 1rem;
+    }
+
+    .basket-empty-state p {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--grey-mid);
+      margin-bottom: 2.5rem;
+    }
+
+    .empty-links {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ─── STRIPE MODAL ─── */
+    .stripe-modal-wrap {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .stripe-modal-wrap.open { opacity: 1; pointer-events: all; }
+
+    .stripe-modal {
+      background: #111;
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 2.5rem;
+      max-width: 460px;
+      width: 100%;
+      transform: translateY(16px);
+      transition: transform 0.3s;
+    }
+
+    .stripe-modal-wrap.open .stripe-modal { transform: translateY(0); }
+
+    .stripe-modal h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--offwhite);
+      margin-bottom: 0.5rem;
+    }
+
+    .stripe-modal p {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--grey-mid);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .stripe-modal p strong { color: var(--offwhite); font-weight: 500; }
+
+    .stripe-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+    }
+
+    .stripe-logo span {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey-mid);
+    }
+
+    .stripe-logo strong {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #6772e5;
+    }
+
+    .modal-actions { display: flex; gap: 1rem; }
+
+    .modal-close-btn {
+      flex: 1;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--grey-mid);
+      background: none;
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 0.875rem;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .modal-close-btn:hover { border-color: var(--grey-mid); }
+
+    .modal-confirm-btn {
+      flex: 2;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--black);
+      background: var(--gold);
+      border: none;
+      padding: 0.875rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .modal-confirm-btn:hover { background: var(--gold-light); }
+
+    @media (max-width: 760px) {
+      .basket-layout { grid-template-columns: 1fr; }
+      .basket-summary { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-logo">RentEase</a>
+    <ul class="nav-links">
+      <li><a href="baby.html">Baby</a></li>
+      <li><a href="photography.html">Photography</a></li>
+      <li><a href="party.html">Party</a></li>
+      <li><a href="index.html#contact">Enquire</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="basket.html" class="nav-basket">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        Basket <span class="basket-count">0</span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="page-body">
+    <div class="basket-page">
+      <!-- EMPTY STATE -->
+      <div class="basket-empty-state" id="emptyState" style="display:none;">
+        <h2>Your basket is empty.</h2>
+        <p>Browse our collections and add items you'd like to rent.</p>
+        <div class="empty-links">
+          <a href="baby.html" class="btn-primary">Baby</a>
+          <a href="photography.html" class="btn-ghost">Photography</a>
+          <a href="party.html" class="btn-ghost">Party</a>
+        </div>
+      </div>
+
+      <!-- BASKET WITH ITEMS -->
+      <div id="basketContent">
+        <div class="basket-page-header">
+          <p class="section-label">Your selection</p>
+          <h1 class="section-heading">Your <em>basket</em></h1>
+        </div>
+
+        <div class="basket-layout">
+          <div>
+            <div class="basket-items" id="basketItemsList"></div>
+
+            <div class="basket-dates">
+              <h3>Rental dates</h3>
+              <div class="date-row">
+                <div class="date-group">
+                  <label for="dateFrom">From</label>
+                  <input type="date" id="dateFrom" />
+                </div>
+                <div class="date-group">
+                  <label for="dateTo">To</label>
+                  <input type="date" id="dateTo" />
+                </div>
+              </div>
+              <p class="rental-note">Dates are used to calculate your total. Delivery and collection are included — we'll confirm the slot with you after checkout.</p>
+            </div>
+          </div>
+
+          <div class="basket-summary">
+            <h2>Order summary</h2>
+            <div id="summaryLines"></div>
+            <div class="summary-total">
+              <span class="label">Estimated total</span>
+              <span class="value" id="totalDisplay">£0</span>
+            </div>
+            <p class="summary-note">Final total confirmed after we review your dates and items. Weekly-priced items are prorated for shorter rentals.</p>
+            <button class="stripe-btn" id="checkoutBtn" onclick="openStripeModal()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+              Checkout with Stripe
+            </button>
+            <p class="secure-note">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Secure payment via Stripe
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">RentEase</a>
+          <p>Premium rentals for babies, photography, and parties. Quality items, zero commitment.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Collections</h4>
+          <ul>
+            <li><a href="baby.html">Baby</a></li>
+            <li><a href="photography.html">Photography</a></li>
+            <li><a href="party.html">Party</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="index.html#about">About us</a></li>
+            <li><a href="index.html#how">How it works</a></li>
+            <li><a href="index.html#contact">Enquire</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Rental terms</a></li>
+            <li><a href="#">Privacy policy</a></li>
+            <li><a href="#">Returns policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 RentEase. All rights reserved.</p>
+        <p>Made with <span>♥</span> in the UK</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- STRIPE MODAL -->
+  <div class="stripe-modal-wrap" id="stripeModal">
+    <div class="stripe-modal">
+      <div class="stripe-logo">
+        <span>Powered by</span>
+        <strong>stripe</strong>
+      </div>
+      <h3>Ready to checkout?</h3>
+      <p>You'll be taken to Stripe's secure payment page. Your total will be <strong id="modalTotal">£0</strong> — final amount confirmed after we review your rental dates.</p>
+      <div class="modal-actions">
+        <button class="modal-close-btn" onclick="closeStripeModal()">Go back</button>
+        <button class="modal-confirm-btn" onclick="goToStripe()">Pay securely →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="shared.js"></script>
+  <script>
+    // ─── RENDER BASKET ────────────────────────────────────────────────────────
+    function renderBasket() {
+      const basket = getBasket();
+      const emptyState = document.getElementById('emptyState');
+      const basketContent = document.getElementById('basketContent');
+
+      if (basket.length === 0) {
+        emptyState.style.display = 'block';
+        basketContent.style.display = 'none';
+        return;
+      }
+
+      emptyState.style.display = 'none';
+      basketContent.style.display = 'block';
+
+      const list = document.getElementById('basketItemsList');
+      list.innerHTML = '';
+
+      basket.forEach(item => {
+        const fullItem = findItem(item.id);
+        list.innerHTML += `
+          <div class="basket-row" id="row-${item.id}">
+            <img class="basket-row-img" src="${fullItem ? fullItem.image : ''}" alt="${item.name}" />
+            <div>
+              <p class="basket-row-name">${item.name}</p>
+              <p class="basket-row-per">£${item.price} / ${item.per}</p>
+              <button class="basket-row-remove" onclick="removeItem('${item.id}')">Remove</button>
+            </div>
+            <div>
+              <p class="basket-row-price">£${item.price}</p>
+            </div>
+          </div>`;
+      });
+
+      renderSummary();
+    }
+
+    function renderSummary() {
+      const basket = getBasket();
+      const lines = document.getElementById('summaryLines');
+      lines.innerHTML = '';
+      let total = 0;
+      basket.forEach(item => {
+        total += item.price;
+        lines.innerHTML += `<div class="summary-line"><span class="label">${item.name}</span><span class="value">£${item.price}</span></div>`;
+      });
+      document.getElementById('totalDisplay').textContent = `£${total}`;
+      document.getElementById('modalTotal').textContent = `£${total}`;
+    }
+
+    function removeItem(id) {
+      removeFromBasket(id);
+      renderBasket();
+    }
+
+    // ─── DATE → TOTAL ─────────────────────────────────────────────────────────
+    function updateTotal() {
+      const from = document.getElementById('dateFrom').value;
+      const to = document.getElementById('dateTo').value;
+      if (!from || !to) { renderSummary(); return; }
+
+      const days = Math.max(1, Math.round((new Date(to) - new Date(from)) / 86400000));
+      const basket = getBasket();
+      let total = 0;
+
+      basket.forEach(item => {
+        const units = item.per === 'week' ? Math.ceil(days / 7) : days;
+        total += item.price * units;
+      });
+
+      document.getElementById('totalDisplay').textContent = `£${total}`;
+      document.getElementById('modalTotal').textContent = `£${total}`;
+
+      const lines = document.getElementById('summaryLines');
+      lines.innerHTML = '';
+      basket.forEach(item => {
+        const units = item.per === 'week' ? Math.ceil(days / 7) : days;
+        const subtotal = item.price * units;
+        const unitLabel = item.per === 'week'
+          ? `${units} week${units > 1 ? 's' : ''}`
+          : `${units} day${units > 1 ? 's' : ''}`;
+        lines.innerHTML += `<div class="summary-line"><span class="label">${item.name} (${unitLabel})</span><span class="value">£${subtotal}</span></div>`;
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderBasket();
+      document.getElementById('dateFrom').addEventListener('change', updateTotal);
+      document.getElementById('dateTo').addEventListener('change', updateTotal);
+
+      // Set min date to today
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('dateFrom').min = today;
+      document.getElementById('dateTo').min = today;
+    });
+
+    // ─── STRIPE ───────────────────────────────────────────────────────────────
+    function openStripeModal() {
+      document.getElementById('stripeModal').classList.add('open');
+    }
+
+    function closeStripeModal() {
+      document.getElementById('stripeModal').classList.remove('open');
+    }
+
+    function goToStripe() {
+      // PLACEHOLDER: Replace this URL with your aunt's real Stripe Payment Link
+      // Get one at: https://dashboard.stripe.com/payment-links
+      alert('Stripe not connected yet — add your Payment Link URL to basket.html to activate checkout.');
+      closeStripeModal();
+    }
+
+    // Close modal on backdrop click
+    document.getElementById('stripeModal').addEventListener('click', function(e) {
+      if (e.target === this) closeStripeModal();
+    });
+  </script>
+</body>
+</html>
