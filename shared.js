@@ -87,7 +87,7 @@ function showToast(msg) {
   if (!toast) {
     toast = document.createElement('div');
     toast.id = 'toast';
-    toast.style.cssText = `position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(20px);background:#C9A84C;color:#0A0A0A;font-family:'Inter',sans-serif;font-size:0.8rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:0.75rem 1.75rem;z-index:999;opacity:0;transition:opacity 0.25s,transform 0.25s;pointer-events:none;`;
+    toast.style.cssText = `position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(20px);background:#C1613D;color:#FAF3E8;font-family:'Inter',sans-serif;font-size:0.8rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:0.75rem 1.75rem;z-index:999;opacity:0;transition:opacity 0.25s,transform 0.25s;pointer-events:none;box-shadow:0 4px 14px rgba(58,42,31,0.25);`;
     document.body.appendChild(toast);
   }
   toast.textContent = msg;
@@ -104,7 +104,7 @@ function showToast(msg) {
 window.addEventListener('scroll', () => {
   const nav = document.querySelector('nav');
   if (!nav) return;
-  nav.style.background = window.scrollY > 60 ? 'rgba(10,10,10,0.97)' : 'rgba(10,10,10,0.85)';
+  nav.style.background = window.scrollY > 60 ? 'rgba(250,243,232,0.97)' : 'rgba(250,243,232,0.85)';
 });
 
 document.addEventListener('DOMContentLoaded', () => {
